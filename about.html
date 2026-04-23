@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - 航鹏科技有限公司</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header {
+            padding: 120px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,255,255,0.1) 0%, rgba(255,0,255,0.1) 100%);
+            z-index: -1;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+            background: linear-gradient(90deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            color: #8a9bb0;
+            letter-spacing: 2px;
+        }
+
+        .about-section {
+            padding: 100px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, rgba(0,255,255,0.1), rgba(255,0,255,0.1));
+            height: 350px;
+            border-radius: 15px;
+            border: 1px solid rgba(0,255,255,0.2);
+            box-shadow: 0 0 40px rgba(0,255,255,0.1);
+            overflow: hidden;
+        }
+
+        .about-text h2 {
+            font-size: 32px;
+            margin-bottom: 25px;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+
+        .about-text p {
+            color: #8a9bb0;
+            line-height: 2;
+            margin-bottom: 15px;
+        }
+
+        .timeline {
+            padding: 100px 20px;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,255,255,0.02) 50%, transparent 100%);
+        }
+
+        .timeline h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 60px;
+            color: #fff;
+            letter-spacing: 3px;
+        }
+
+        .timeline-items {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 39px;
+            top: 80px;
+            bottom: -50px;
+            width: 2px;
+            background: linear-gradient(180deg, #00ffff, #ff00ff);
+            box-shadow: 0 0 10px #00ffff;
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-year {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a0e17;
+            font-weight: bold;
+            font-size: 18px;
+            flex-shrink: 0;
+            box-shadow: 0 0 30px rgba(0,255,255,0.4);
+        }
+
+        .timeline-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0,255,255,0.5);
+        }
+
+        .timeline-content p {
+            color: #8a9bb0;
+            line-height: 1.8;
+        }
+
+        .team-section {
+            padding: 100px 20px;
+        }
+
+        .team-section h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 60px;
+            color: #fff;
+            letter-spacing: 3px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .team-member {
+            text-align: center;
+            background: rgba(20, 30, 50, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 40px 30px;
+            transition: all 0.4s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 10px 40px rgba(0,255,255,0.2);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            box-shadow: 0 0 30px rgba(0,255,255,0.4);
+            border: 3px solid rgba(0,255,255,0.3);
+        }
+
+        .team-member h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .team-member p {
+            color: #00ffff;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .honors-section {
+            padding: 100px 20px;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,255,255,0.02) 50%, transparent 100%);
+        }
+
+        .honors-section h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 60px;
+            color: #fff;
+            letter-spacing: 3px;
+        }
+
+        .honors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .honor-item {
+            background: rgba(20, 30, 50, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .honor-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 10px 40px rgba(0,255,255,0.2);
+        }
+
+        .honor-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .honor-item h3 {
+            font-size: 16px;
+            color: #8a9bb0;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 28px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .timeline-item::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="floating-particles">
+        <div class="particle" style="left: 10%;"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">航<span>鹏</span>科技</div>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="about.html">关于我们</a>
+                <a href="products.html">产品服务</a>
+                <a href="news.html">新闻动态</a>
+                <a href="contact.html">联系我们</a>
+            </div>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="page-header">
+            <h1>关于我们</h1>
+            <p>了解航鹏科技的企业文化和核心价值</p>
+        </section>
+
+        <section class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-image"><img src="images/企业介绍.jpg" alt="航鹏科技" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;"></div>
+                    <div class="about-text">
+                        <h2>企业简介</h2>
+                        <p>航鹏科技有限公司成立于2010年，总部位于辽宁省沈阳市。公司自成立以来，始终坚持以技术创新为核心，以客户需求为导向，不断探索科技前沿领域。</p>
+                        <p>经过十四年的发展，航鹏科技已成为国内领先的科技服务提供商，业务涵盖人工智能、云计算、大数据、物联网等多个领域。公司拥有员工500余人，其中研发人员占比超过60%。</p>
+                        <p>我们致力于为企业和机构提供智能化解决方案，助力数字化转型升级。凭借深厚的技术积累和丰富的行业经验，航鹏科技已成功服务超过500家客户，遍布金融、医疗、教育、政务等多个行业。</p>
+                    </div>
+                </div>
+
+                <div class="about-content" style="direction: rtl;">
+                    <div class="about-image" style="background: linear-gradient(135deg, rgba(255,0,255,0.1), rgba(0,255,255,0.1));"><img src="images/企业介绍.jpg" alt="航鹏科技愿景" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;"></div>
+                    <div class="about-text">
+                        <h2>企业愿景</h2>
+                        <p>成为全球领先的智能化解决方案提供商，让科技赋能每一个企业。</p>
+                        <p>我们秉承"创新、专业、诚信、共赢"的价值观，通过持续的技术创新和优质的服务，为客户创造更大的价值，推动行业的进步与发展。</p>
+                        <p>未来，航鹏科技将继续加大研发投入，深化人工智能技术在各行业的应用场景，助力企业实现数字化转型，共同迎接智能时代的到来。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="timeline">
+            <h2>发展历程</h2>
+            <div class="timeline-items">
+                <div class="timeline-item">
+                    <div class="timeline-year">2010</div>
+                    <div class="timeline-content">
+                        <h3>公司成立</h3>
+                        <p>航鹏科技有限公司在沈阳正式成立，开始涉足软件开发领域</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2015</div>
+                    <div class="timeline-content">
+                        <h3>业务扩展</h3>
+                        <p>完成A轮融资，业务扩展至云计算和大数据领域</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2018</div>
+                    <div class="timeline-content">
+                        <h3>技术突破</h3>
+                        <p>人工智能实验室成立，多项技术专利获得认证</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2022</div>
+                    <div class="timeline-content">
+                        <h3>行业领先</h3>
+                        <p>成为国家级高新技术企业，客户数量突破500家</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="team-section">
+            <h2>核心团队</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="images/张明远.jpg" alt="张明远" class="team-avatar" style="object-fit: cover;">
+                    <h3>张明远</h3>
+                    <p>创始人兼CEO</p>
+                </div>
+                <div class="team-member">
+                    <img src="images/李婉清.jpg" alt="李婉清" class="team-avatar" style="object-fit: cover;">
+                    <h3>李婉清</h3>
+                    <p>技术总监</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-avatar">&#128100;</div>
+                    <h3>王建国</h3>
+                    <p>产品总监</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-avatar">&#128100;</div>
+                    <h3>陈晓燕</h3>
+                    <p>运营总监</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="honors-section">
+            <h2>资质荣誉</h2>
+            <div class="honors-grid">
+                <div class="honor-item">
+                    <span class="honor-icon">&#127941;</span>
+                    <h3>国家高新技术企业</h3>
+                </div>
+                <div class="honor-item">
+                    <span class="honor-icon">&#127942;</span>
+                    <h3>软件企业认定</h3>
+                </div>
+                <div class="honor-item">
+                    <span class="honor-icon">&#128190;</span>
+                    <h3>ISO9001认证</h3>
+                </div>
+                <div class="honor-item">
+                    <span class="honor-icon">&#128276;</span>
+                    <h3>瞪羚企业</h3>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>关于航鹏</h3>
+                <p>航鹏科技有限公司是一家专注于人工智能、云计算和大数据解决方案的高新技术企业。</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="index.html">网站首页</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="products.html">产品服务</a></li>
+                    <li><a href="news.html">新闻动态</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li>地址：辽宁省沈阳市浑南区创新路100号</li>
+                    <li>电话：024-88888888</li>
+                    <li>邮箱：info@hangpengtech.com</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>关注我们</h3>
+                <p>扫描下方二维码关注我们的微信公众号，获取最新资讯。</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 航鹏科技有限公司 版权所有</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

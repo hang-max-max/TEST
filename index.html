@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>航鹏科技有限公司 - 首页</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0,255,255,0.1) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 25px;
+            letter-spacing: 6px;
+            background: linear-gradient(90deg, #00ffff, #ff00ff, #00ffff);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientMove 3s ease infinite;
+            font-weight: bold;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.85;
+            line-height: 2;
+            color: #c0c8d8;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 16px 45px;
+            background: linear-gradient(90deg, #00ffff, #ff00ff);
+            color: #0a0e17;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 0 30px rgba(0,255,255,0.3);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 50px rgba(0,255,255,0.5), 0 0 80px rgba(255,0,255,0.3);
+        }
+
+        .features {
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 60px;
+            color: #fff;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(0,255,255,0.5);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #00ffff, #ff00ff);
+            margin: 20px auto 0;
+            box-shadow: 0 0 10px #00ffff;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(20, 30, 50, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 10px 40px rgba(0,255,255,0.2);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 32px;
+            color: #0a0e17;
+            box-shadow: 0 0 30px rgba(0,255,255,0.4);
+            transition: all 0.3s;
+            overflow: hidden;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(360deg);
+            box-shadow: 0 0 50px rgba(0,255,255,0.6);
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0,255,255,0.5);
+        }
+
+        .feature-card p {
+            color: #8a9bb0;
+            line-height: 1.8;
+        }
+
+        .about-preview {
+            padding: 100px 20px;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,255,255,0.02) 50%, transparent 100%);
+        }
+
+        .about-preview-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-preview-text h2 {
+            font-size: 34px;
+            margin-bottom: 25px;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+
+        .about-preview-text p {
+            color: #8a9bb0;
+            line-height: 2;
+            margin-bottom: 20px;
+        }
+
+        .about-preview-image {
+            background: linear-gradient(135deg, rgba(0,255,255,0.1), rgba(255,0,255,0.1));
+            height: 300px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00ffff;
+            font-size: 80px;
+            border: 1px solid rgba(0,255,255,0.2);
+            box-shadow: 0 0 40px rgba(0,255,255,0.1);
+        }
+
+        .stats {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, rgba(0,255,255,0.05) 0%, rgba(255,0,255,0.05) 100%);
+            border-top: 1px solid rgba(0,255,255,0.1);
+            border-bottom: 1px solid rgba(0,255,255,0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            position: relative;
+        }
+
+        .stat-item::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 50%;
+            background: linear-gradient(180deg, transparent, rgba(0,255,255,0.3), transparent);
+        }
+
+        .stat-item:last-child::after {
+            display: none;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #00ffff;
+            text-shadow: 0 0 20px rgba(0,255,255,0.5);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: #8a9bb0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .about-preview-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-item::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="floating-particles">
+        <div class="particle" style="left: 10%;"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">航<span>鹏</span>科技</div>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="about.html">关于我们</a>
+                <a href="products.html">产品服务</a>
+                <a href="news.html">新闻动态</a>
+                <a href="contact.html">联系我们</a>
+            </div>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>创新科技 引领未来</h1>
+                <p>航鹏科技有限公司是一家专注于人工智能、云计算和大数据解决方案的高新技术企业，致力于为客户提供最前沿的科技产品和优质服务。</p>
+                <a href="products.html" class="hero-btn">了解更多</a>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">核心优势</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <img src="images/技术创新.jpg" alt="技术创新" class="feature-icon" style="object-fit: cover; width: 80px; height: 80px; border-radius: 50%;">
+                        <h3>技术创新</h3>
+                        <p>拥有多项自主研发的核心技术，在人工智能领域取得重大突破，持续引领行业技术发展。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">&#9733;</div>
+                        <h3>品质保障</h3>
+                        <p>严格的质量管理体系和完善的售后服务，确保每一位客户都能获得优质的产品体验。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">&#127758;</div>
+                        <h3>全球视野</h3>
+                        <p>产品和服务覆盖全球多个国家和地区，为企业客户提供全方位的技术支持和解决方案。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">&#128101;</div>
+                        <h3>专业团队</h3>
+                        <p>汇聚了众多行业资深专家和顶尖技术人才，为客户提供专业、高效的技术服务。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-preview">
+            <div class="container">
+                <div class="about-preview-content">
+                    <div class="about-preview-text">
+                        <h2>关于航鹏科技</h2>
+                        <p>航鹏科技有限公司成立于2010年，总部位于辽宁省沈阳市。公司自成立以来，始终坚持以技术创新为核心，以客户需求为导向，不断探索科技前沿领域。</p>
+                        <p>我们专注于为企业和机构提供智能化解决方案，助力数字化转型升级。凭借深厚的技术积累和丰富的行业经验，航鹏科技已成为国内领先的科技服务提供商。</p>
+                        <a href="about.html" class="hero-btn" style="padding: 12px 35px;">了解更多</a>
+                    </div>
+                    <img src="images/企业介绍.jpg" alt="航鹏科技" class="about-preview-image" style="object-fit: cover;">
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">年行业经验</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">合作客户</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">技术专利</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-label">覆盖城市</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>关于航鹏</h3>
+                <p>航鹏科技有限公司是一家专注于人工智能、云计算和大数据解决方案的高新技术企业。</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="index.html">网站首页</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="products.html">产品服务</a></li>
+                    <li><a href="news.html">新闻动态</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li>地址：辽宁省沈阳市浑南区创新路100号</li>
+                    <li>电话：024-88888888</li>
+                    <li>邮箱：info@hangpengtech.com</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>关注我们</h3>
+                <p>扫描下方二维码关注我们的微信公众号，获取最新资讯。</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 航鹏科技有限公司 版权所有</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

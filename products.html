@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品服务 - 航鹏科技有限公司</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header {
+            padding: 120px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,255,255,0.1) 0%, rgba(255,0,255,0.1) 100%);
+            z-index: -1;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+            background: linear-gradient(90deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            color: #8a9bb0;
+            letter-spacing: 2px;
+        }
+
+        .products-section {
+            padding: 100px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 60px;
+            color: #fff;
+            letter-spacing: 3px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #00ffff, #ff00ff);
+            margin: 20px auto 0;
+            box-shadow: 0 0 10px #00ffff;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: rgba(20, 30, 50, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 15px 50px rgba(0,255,255,0.2);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, rgba(0,255,255,0.2), rgba(255,0,255,0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #00ffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0,255,255,0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .product-content {
+            padding: 30px;
+        }
+
+        .product-content h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0,255,255,0.5);
+        }
+
+        .product-content p {
+            color: #8a9bb0;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .product-link {
+            color: #ff00ff;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            text-shadow: 0 0 10px rgba(255,0,255,0.5);
+            transition: all 0.3s;
+        }
+
+        .product-link:hover {
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0,255,255,0.5);
+            transform: translateX(5px);
+        }
+
+        .solutions-section {
+            padding: 100px 20px;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,255,255,0.02) 50%, transparent 100%);
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .solution-item {
+            background: rgba(20, 30, 50, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .solution-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 10px 40px rgba(0,255,255,0.2);
+        }
+
+        .solution-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 32px;
+            color: #0a0e17;
+            box-shadow: 0 0 30px rgba(0,255,255,0.4);
+        }
+
+        .solution-item h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .solution-item p {
+            color: #8a9bb0;
+            line-height: 1.8;
+        }
+
+        .process-section {
+            padding: 100px 20px;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .process-item {
+            text-align: center;
+            padding: 30px;
+            position: relative;
+        }
+
+        .process-item::after {
+            content: '→';
+            position: absolute;
+            right: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+        }
+
+        .process-item:last-child::after {
+            display: none;
+        }
+
+        .process-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a0e17;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            box-shadow: 0 0 30px rgba(0,255,255,0.4);
+        }
+
+        .process-item h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .process-item p {
+            color: #8a9bb0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 28px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-item::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="floating-particles">
+        <div class="particle" style="left: 10%;"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">航<span>鹏</span>科技</div>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="about.html">关于我们</a>
+                <a href="products.html">产品服务</a>
+                <a href="news.html">新闻动态</a>
+                <a href="contact.html">联系我们</a>
+            </div>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="page-header">
+            <h1>产品服务</h1>
+            <p>专注于人工智能和云计算的创新产品与解决方案</p>
+        </section>
+
+        <section class="products-section">
+            <div class="container">
+                <h2 class="section-title">核心产品</h2>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image">&#129504;</div>
+                        <div class="product-content">
+                            <h3>AI智能平台</h3>
+                            <p>自主研发的AI智能平台，提供机器学习、深度学习、自然语言处理等核心功能，帮助企业快速构建智能化应用。</p>
+                            <a href="contact.html" class="product-link">了解详情 →</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image" style="background: linear-gradient(135deg, rgba(255,0,255,0.2), rgba(0,255,255,0.2));">&#9729;</div>
+                        <div class="product-content">
+                            <h3>云计算解决方案</h3>
+                            <p>提供公有云、私有云、混合云等多种云计算部署方案，满足企业不同场景的业务需求。</p>
+                            <a href="contact.html" class="product-link">了解详情 →</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">&#128202;</div>
+                        <div class="product-content">
+                            <h3>大数据分析系统</h3>
+                            <p>强大的大数据处理和分析平台，支持海量数据的采集、存储、处理和可视化展示。</p>
+                            <a href="contact.html" class="product-link">了解详情 →</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image" style="background: linear-gradient(135deg, rgba(255,0,255,0.2), rgba(0,255,255,0.2));">&#128187;</div>
+                        <div class="product-content">
+                            <h3>企业数字化中台</h3>
+                            <p>为企业提供完整的数据中台、业务中台和技术中台解决方案，助力企业数字化转型。</p>
+                            <a href="contact.html" class="product-link">了解详情 →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="solutions-section">
+            <div class="container">
+                <h2 class="section-title">行业解决方案</h2>
+                <div class="solutions-grid">
+                    <div class="solution-item">
+                        <div class="solution-icon">&#127973;</div>
+                        <h3>智慧金融</h3>
+                        <p>为金融机构提供风控反欺诈、智能客服、精准营销等智能化解决方案</p>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-icon">&#127968;</div>
+                        <h3>智慧医疗</h3>
+                        <p>助力医疗机构实现智能化转型，提供智慧诊疗、健康管理等解决方案</p>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-icon">&#127891;</div>
+                        <h3>智慧教育</h3>
+                        <p>推动教育信息化发展，提供智慧校园、在线教育等创新解决方案</p>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-icon">&#9878;</div>
+                        <h3>智慧政务</h3>
+                        <p>提升政府服务效能，提供政务协同、智慧应急等数字化解决方案</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="process-section">
+            <div class="container">
+                <h2 class="section-title">服务流程</h2>
+                <div class="process-grid">
+                    <div class="process-item">
+                        <div class="process-number">1</div>
+                        <h3>需求调研</h3>
+                        <p>深入了解客户业务需求</p>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-number">2</div>
+                        <h3>方案设计</h3>
+                        <p>制定个性化解决方案</p>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-number">3</div>
+                        <h3>开发实施</h3>
+                        <p>专业团队全程跟进</p>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-number">4</div>
+                        <h3>交付运维</h3>
+                        <p>持续优化与技术支持</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>关于航鹏</h3>
+                <p>航鹏科技有限公司是一家专注于人工智能、云计算和大数据解决方案的高新技术企业。</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="index.html">网站首页</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="products.html">产品服务</a></li>
+                    <li><a href="news.html">新闻动态</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li>地址：辽宁省沈阳市浑南区创新路100号</li>
+                    <li>电话：024-88888888</li>
+                    <li>邮箱：info@hangpengtech.com</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>关注我们</h3>
+                <p>扫描下方二维码关注我们的微信公众号，获取最新资讯。</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 航鹏科技有限公司 版权所有</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新闻动态 - 航鹏科技有限公司</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header {
+            padding: 120px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,255,255,0.1) 0%, rgba(255,0,255,0.1) 100%);
+            z-index: -1;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+            background: linear-gradient(90deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            color: #8a9bb0;
+            letter-spacing: 2px;
+        }
+
+        .news-section {
+            padding: 100px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .featured-news {
+            background: rgba(20, 30, 50, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin-bottom: 60px;
+            transition: all 0.4s;
+        }
+
+        .featured-news:hover {
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 15px 50px rgba(0,255,255,0.2);
+        }
+
+        .featured-image {
+            background: linear-gradient(135deg, rgba(0,255,255,0.2), rgba(255,0,255,0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: #00ffff;
+            min-height: 300px;
+        }
+
+        .featured-content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-label {
+            display: inline-block;
+            background: linear-gradient(90deg, #00ffff, #ff00ff);
+            color: #0a0e17;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            width: fit-content;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .featured-content h2 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .featured-content p {
+            color: #8a9bb0;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .read-more {
+            color: #00ffff;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            text-shadow: 0 0 10px rgba(0,255,255,0.5);
+            transition: all 0.3s;
+        }
+
+        .read-more:hover {
+            color: #ff00ff;
+            text-shadow: 0 0 10px rgba(255,0,255,0.5);
+            transform: translateX(5px);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .news-card {
+            background: rgba(20, 30, 50, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 15px 40px rgba(0,255,255,0.2);
+        }
+
+        .news-image {
+            height: 200px;
+            background: linear-gradient(135deg, rgba(0,255,255,0.2), rgba(255,0,255,0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: #00ffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0,255,255,0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .news-content {
+            padding: 25px;
+        }
+
+        .news-date {
+            color: #00ffff;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0,255,255,0.3);
+        }
+
+        .news-content h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #fff;
+            line-height: 1.5;
+        }
+
+        .news-content p {
+            color: #8a9bb0;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .industry-news {
+            padding: 100px 20px;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,255,255,0.02) 50%, transparent 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #fff;
+            letter-spacing: 3px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #00ffff, #ff00ff);
+            margin: 20px auto 0;
+            box-shadow: 0 0 10px #00ffff;
+        }
+
+        .industry-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .industry-item {
+            background: rgba(20, 30, 50, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            padding: 25px 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            transition: all 0.4s;
+        }
+
+        .industry-item:hover {
+            transform: translateX(10px);
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 5px 30px rgba(0,255,255,0.2);
+        }
+
+        .industry-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a0e17;
+            font-size: 24px;
+            flex-shrink: 0;
+            box-shadow: 0 0 20px rgba(0,255,255,0.3);
+        }
+
+        .industry-content {
+            flex: 1;
+        }
+
+        .industry-content h3 {
+            font-size: 17px;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .industry-content p {
+            color: #8a9bb0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 28px;
+            }
+
+            .featured-news {
+                grid-template-columns: 1fr;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .industry-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="floating-particles">
+        <div class="particle" style="left: 10%;"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">航<span>鹏</span>科技</div>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="about.html">关于我们</a>
+                <a href="products.html">产品服务</a>
+                <a href="news.html">新闻动态</a>
+                <a href="contact.html">联系我们</a>
+            </div>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="page-header">
+            <h1>新闻动态</h1>
+            <p>了解航鹏科技最新资讯和行业动态</p>
+        </section>
+
+        <section class="news-section">
+            <div class="container">
+                <div class="featured-news">
+                    <div class="featured-image">&#128640;</div>
+                    <div class="featured-content">
+                        <span class="featured-label">公司新闻</span>
+                        <h2>航鹏科技发布新一代AI智能平台3.0</h2>
+                        <p>2024年12月15日，航鹏科技正式发布新一代AI智能平台3.0版本。新版本在算法性能、用户体验、行业应用等方面进行全面升级，为企业智能化转型提供更加强有力的技术支撑。</p>
+                        <a href="#" class="read-more">阅读更多 →</a>
+                    </div>
+                </div>
+
+                <div class="news-grid">
+                    <div class="news-card">
+                        <div class="news-image">&#127775;</div>
+                        <div class="news-content">
+                            <div class="news-date">2024年12月10日</div>
+                            <h3>航鹏科技荣获"2024年度最具创新力企业"称号</h3>
+                            <p>在刚刚结束的2024中国科技创新峰会上，航鹏科技凭借在人工智能领域的突出贡献，荣获"2024年度最具创新力企业"荣誉称号。</p>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-image" style="background: linear-gradient(135deg, rgba(255,0,255,0.2), rgba(0,255,255,0.2));">&#128187;</div>
+                        <div class="news-content">
+                            <div class="news-date">2024年11月28日</div>
+                            <h3>航鹏科技与某知名高校达成战略合作</h3>
+                            <p>航鹏科技与国内某知名高校签署战略合作协议，双方将在人工智能人才培养、科研项目合作等方面开展深度合作，共同推动技术创新。</p>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-image">&#128665;</div>
+                        <div class="news-content">
+                            <div class="news-date">2024年11月15日</div>
+                            <h3>航鹏科技成功完成B轮融资</h3>
+                            <p>航鹏科技宣布完成B轮融资，融资金额数亿元人民币。本轮融资将主要用于加大研发投入、扩大市场份额和引进高端人才。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="industry-news">
+            <div class="container">
+                <h2 class="section-title">行业资讯</h2>
+                <div class="industry-list">
+                    <div class="industry-item">
+                        <div class="industry-icon">&#128200;</div>
+                        <div class="industry-content">
+                            <h3>2024年中国人工智能行业发展报告发布</h3>
+                            <p>近日，中国信通院发布报告显示，我国人工智能产业规模持续扩大，预计2024年同比增长将超过30%。</p>
+                        </div>
+                    </div>
+                    <div class="industry-item">
+                        <div class="industry-icon">&#127968;</div>
+                        <div class="industry-content">
+                            <h3>国家出台新政支持企业数字化转型</h3>
+                            <p>国务院印发《企业数字化转型发展行动计划》，提出到2025年要实现规模以上工业企业数字化转型全覆盖。</p>
+                        </div>
+                    </div>
+                    <div class="industry-item">
+                        <div class="industry-icon">&#128640;</div>
+                        <div class="industry-content">
+                            <h3>云计算市场继续保持高速增长态势</h3>
+                            <p>据IDC最新研究报告显示，2024年全球云计算市场规模将继续保持15%以上的年复合增长率。</p>
+                        </div>
+                    </div>
+                    <div class="industry-item">
+                        <div class="industry-icon">&#128101;</div>
+                        <div class="industry-content">
+                            <h3>首届全国人工智能创新应用大赛正式启动</h3>
+                            <p>由工信部主办的首届全国人工智能创新应用大赛正式启动，大赛设置多个赛道，奖金总额超过千万元。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>关于航鹏</h3>
+                <p>航鹏科技有限公司是一家专注于人工智能、云计算和大数据解决方案的高新技术企业。</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="index.html">网站首页</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="products.html">产品服务</a></li>
+                    <li><a href="news.html">新闻动态</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li>地址：辽宁省沈阳市浑南区创新路100号</li>
+                    <li>电话：024-88888888</li>
+                    <li>邮箱：info@hangpengtech.com</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>关注我们</h3>
+                <p>扫描下方二维码关注我们的微信公众号，获取最新资讯。</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 航鹏科技有限公司 版权所有</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
